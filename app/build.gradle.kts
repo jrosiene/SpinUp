@@ -13,7 +13,10 @@ val localProps = Properties().apply {
 
 android {
     namespace = "org.jrlab.spinup"
-    compileSdk = 37
+    // Compose 1.13 requires compileSdk 37.1+ (minor API level).
+    compileSdk {
+        version = release(37) { minorApiLevel = 2 }
+    }
 
     defaultConfig {
         applicationId = "org.jrlab.spinup"
