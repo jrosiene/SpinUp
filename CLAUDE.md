@@ -88,6 +88,9 @@ never been compiled. `:core` compiles and its 16 tests pass.
 - [ ] Poll upload status / surface duplicate errors
 
 ## Conventions
+- **Shipping a build** = `scripts/ship.sh`: tests, assembles debug APK, copies it to `~/spinup-dist`,
+  served on the tailnet at `https://jrlab.tail64a3f5.ts.net:8444/` (one-time
+  `sudo tailscale serve --bg --https=8444 ~/spinup-dist`). Give Joel the printed link.
 - Keep Android-free logic in `core/` with tests; keep `app/` thin.
 - Never commit `local.properties` or Strava secrets.
 - Joel prefers brief, technical explanations; mid-level coder — keep code readable over clever.
